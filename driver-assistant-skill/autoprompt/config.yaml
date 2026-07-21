@@ -1,0 +1,44 @@
+# autoprompt 独立配置
+#
+# llm.model_key 指向 llm.models 下的别名；连接信息在 models.<别名> 中填写。
+# 评估插件参数（workers、eval_model 等）在 plugins/llm_critic/eval_config.yaml 配置。
+
+llm:
+  model_key: deepseek
+  temperature: 0.3
+  max_tokens: 133840
+  enable_thinking: false
+  models:
+    deepseek:
+      base_url: "http://10.93.161.16:8001/v1"
+      api_key: "mpt-llm"
+      model_name: "deepseek-v4flash"
+
+baseline:
+  eval_jsonl: examples/baseline_eval.jsonl
+  eval_schema: examples/eval_schema.json
+
+run:
+  data_source: examples/data.jsonl
+  system_prompt_path: plugins/llm_critic/prompts/system_default.txt
+  rule_context: null
+  max_rounds: 50
+  badcase_pass_rate: 0.3
+  badcases_threshold: auto
+  workers: 64
+  max_cases: 0
+  output_dir: null
+
+# 评估插件：autoprompt 每轮只替换 {system_prompt_dir} {input_jsonl} 与 {system_prompt}
+
+# eval_jsonl文件名 run_eval_*.jsonl 以个人的评估工程实际产出评估文件名为准
+eval_runner:
+  script: bash plugins/llm_critic/runner.sh
+  args:
+    - --output-dir
+    - "{system_prompt_dir}"
+    - --data-source
+    - "{input_jsonl}"
+    - --system-prompt
+    - "{system_prompt}"
+  eval_jsonl: "{system_prompt_dir}/run_eval_*.jsonl"

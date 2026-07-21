@@ -1,0 +1,4 @@
+interface:
+  display_name: "滴滴风格 LaTeX Beamer"
+  short_description: "创建、改写、编译并视觉验收滴滴风格中文技术汇报与答辩演示文稿"
+  default_prompt: "使用 $didi-latex-beamer 创建一套简洁、工程化、可编译的滴滴风格中文 Beamer。"

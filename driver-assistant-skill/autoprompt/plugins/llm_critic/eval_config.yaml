@@ -1,0 +1,7 @@
+# 评估插件 runner_eval.sh 独立配置（与 autoprompt config.yaml 无关）
+
+workers: 64
+max_cases: 0
+eval_model: deepseek
+generation_model: null
+group_id: run

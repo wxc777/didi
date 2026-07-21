@@ -1,0 +1,81 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[Path={template/assets/fonts/},UprightFont={HYQiHei-55S.otf},BoldFont={HYQiHei-75W.otf}]{HYQiHei-55S.otf}
+\setCJKsansfont[Path={template/assets/fonts/},UprightFont={HYQiHei-55S.otf},BoldFont={HYQiHei-75W.otf}]{HYQiHei-55S.otf}
+\setsansfont[Path={template/assets/fonts/},UprightFont={Aspira-Regular.otf},BoldFont={Aspira-Medium.otf},ItalicFont={Aspira-Regular.otf}]{Aspira-Regular.otf}
+\newfontfamily\aspirafont[Path={template/assets/fonts/},UprightFont={Aspira-Regular.otf},BoldFont={Aspira-Medium.otf}]{Aspira-Regular.otf}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\usepackage{pgf-pie}
+\usepackage{fontawesome5}
+\definecolor{DidiOrange}{HTML}{FF6A00}
+\definecolor{DidiOrangeLight}{HTML}{FFF2E8}
+\definecolor{TextBlack}{HTML}{222222}
+\definecolor{TextGray}{HTML}{666666}
+\definecolor{LineGray}{HTML}{E5E5E5}
+\definecolor{PanelGray}{HTML}{F7F7F7}
+\definecolor{MistGray}{HTML}{EBEBEB}
+\definecolor{CompareBlue}{HTML}{3B82F6}
+\definecolor{CoconutWhite}{HTML}{FFFFFF}
+\input{template/assets/components/didi-components.tex}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+
+\begin{document}
+\begin{frame}[t]{内置组件编译测试 · 以下均为示例数据}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.49\linewidth}
+      \begin{didipanel}[height=2.75cm,valign=top]
+        {\scriptsize\bfseries 折线图}\hfill\DidiIconBadge{\faChartLine}\par
+        \begin{tikzpicture}
+          \begin{axis}[didi line,width=\linewidth,height=2.15cm,
+            ymin=0,ymax=10,symbolic x coords={V1,V2,V3},xtick=data]
+            \addplot[color=TextGray,mark=o] coordinates {(V1,4.8) (V2,6.2) (V3,7.1)};
+            \addplot[color=DidiOrange,mark=*] coordinates {(V1,6.0) (V2,7.6) (V3,8.5)};
+          \end{axis}
+        \end{tikzpicture}
+      \end{didipanel}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \begin{didipanel}[height=2.75cm,valign=top]
+        {\scriptsize\bfseries 散点图}\hfill\DidiIconBadge{\faBullseye}\par
+        \begin{tikzpicture}
+          \begin{axis}[didi scatter,width=\linewidth,height=2.15cm,
+            xmin=0,xmax=10,ymin=0,ymax=10,xlabel={耗时},ylabel={质量}]
+            \addplot[scatter,only marks,mark=*,color=DidiOrange]
+              coordinates {(2,6.2) (3.5,7.4) (5.1,8.3) (7.2,6.8) (8.5,8.9)};
+          \end{axis}
+        \end{tikzpicture}
+      \end{didipanel}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.12cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.56\linewidth}
+      \begin{didipanel}[height=2.35cm,valign=top]
+        {\scriptsize\bfseries 统一横向条形图}\hfill\DidiIconBadge{\faDatabase}\par
+        \vspace{0.05cm}
+        \centering
+        \begin{tikzpicture}[x=0.030cm,y=0.52cm]
+          \DidiHBar{基线}{58}{58}{2}{100}
+          \DidiHBar[CompareBlue!75]{中间}{76}{76}{1}{100}
+          \DidiHBar{推荐}{88}{88}{0}{100}
+        \end{tikzpicture}
+      \end{didipanel}
+    \end{column}
+    \begin{column}{0.41\linewidth}
+      \begin{didiaccentpanel}[height=2.35cm,valign=center]
+        \centering
+        {\scriptsize\bfseries 饼图 / 环形图 + 矢量图标}\par\vspace{0.04cm}
+        \DidiPie{45/主项,35/次项,20/其他}\hspace{0.12cm}
+        \DidiDonut{40,35,25}{构成}\hspace{0.18cm}
+        \DidiIconBadge{\faCheckCircle}
+      \end{didiaccentpanel}
+    \end{column}
+  \end{columns}
+\end{frame}
+\end{document}

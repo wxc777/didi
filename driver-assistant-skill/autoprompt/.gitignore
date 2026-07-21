@@ -1,0 +1,11 @@
+.vscode/
+.DS_Store
+output/
+logs/
+**/intermediate_result/
+**.out
+log/
+# 排除所有目录下的 __pycache__ 目录
+**/__pycache__/
+*.egg-info/
+.venv/

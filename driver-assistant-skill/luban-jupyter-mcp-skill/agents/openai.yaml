@@ -1,0 +1,10 @@
+interface:
+  display_name: "Luban Jupyter MCP"
+  short_description: "Guide agents through Luban Jupyter MCP workflows"
+  default_prompt: "Use $luban-jupyter-mcp-skill to inspect and work with my Jupyter notebook through the available MCP tools."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "jupyter"
+      description: "Luban Jupyter MCP tools for notebook, cell, and kernel operations."

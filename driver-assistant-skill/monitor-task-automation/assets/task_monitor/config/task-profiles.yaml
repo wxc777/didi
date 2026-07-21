@@ -1,0 +1,63 @@
+profiles:
+  generate-testset:
+    notify_template: rag_synthetic
+    success_markers:
+      - "generate-testset 完成"
+      - "Pipeline 完成"
+      - "generate-smoke 完成"
+    failure_markers:
+      - "Traceback"
+    stage_patterns:
+      - pattern: "Step \\d+/\\d+:"
+        label: "pipeline_step"
+      - pattern: "开始 LLM genuine 评估"
+        label: "genuine_eval"
+      - pattern: "KG 构建"
+        label: "kg_build"
+    warning_allowlist:
+      - "retry"
+    issue_patterns:
+      - pattern: "LLM parse error"
+        label: "llm_parse_error"
+    artifacts:
+      - type: grep_field
+        source: log
+        pattern: "产出 (\\d+) 条样本"
+        label: sample_count
+      - type: file_stat
+        path: "{output_dir}/evalset.jsonl"
+        label: evalset
+      - type: line_count
+        path: "{output_dir}/evalset.jsonl"
+        label: evalset_lines
+
+  run-eval:
+    notify_template: rag_eval_v2
+    success_markers:
+      - "pipeline step=write_outputs"
+    failure_markers:
+      - "Traceback"
+    stage_patterns:
+      - pattern: "evaluate sample_id="
+        label: "evaluating"
+      - pattern: "RAG V2 Evaluate:"
+        label: "rag_eval_progress"
+    warning_allowlist:
+      - "retry"
+    issue_patterns:
+      - pattern: "LLM parse error"
+        label: "llm_parse_error"
+    artifacts:
+      - type: eval_result_json
+        glob: "{output_dir}/*_eval_result.json"
+        label: eval_metrics
+
+  custom:
+    success_markers: []
+    failure_markers:
+      - "Traceback"
+      - "FATAL"
+    stage_patterns: []
+    warning_allowlist: []
+    issue_patterns: []
+    artifacts: []

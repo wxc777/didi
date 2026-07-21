@@ -1,0 +1,84 @@
+# rag_synthetic (generate-testset) 飞书 Markdown 通知模板
+name: rag_synthetic
+project_label: rag_synthetic 数据合成
+
+header_color:
+  progress: blue
+  final_success: green
+  final_failed: red
+  chain: wathet
+  chain_failed: red
+
+progress:
+  title: "【任务进度】{job_name} — 第 {poll_count} 次检查"
+  body: |
+    ## 巡检结论
+    - **项目**: {project_label}
+    - **状态**: {status_label} / {stage}
+    - **耗时**: {duration}
+    - **进程**: {process_alive_label}（PID: {pid}）
+    - **日志行数**: {log_line_count}（本轮新增 {new_lines}）
+    - **异常概览**: {issue_overview}
+
+    ## 最近关键日志
+    {meaningful_lines_md}
+
+    ## 当前成果
+    {artifacts_md}
+
+final:
+  title: "【任务完成】{job_name} — {status_label}"
+  body: |
+    ## 运行结果
+    - **项目**: {project_label}
+    - **最终状态**: {status_label}
+    - **耗时**: {duration}
+    - **进程**: {process_alive_label}（PID: {pid}）
+    - **日志行数**: {log_line_count}
+    - **成功标记**: {success_marker}
+    - **失败原因**: {failure_reason}
+    - **日志**: `{log_path}`
+
+    ## 执行成果
+    - **样本数**: {sample_count}
+    - **evalset 行数**: {evalset_lines}
+    - **evalset 文件**: {evalset_path}
+
+    ### 成果明细
+    {artifacts_md}
+
+    ## 日志问题
+    {issues_md}
+
+    ---
+    监控任务已结束，监控进程将退出。
+
+chain_success:
+  title: "【任务接力】{parent} → {child}"
+  body: |
+    **步骤**: {step_label}{remaining_note}
+    **下游日志**: `{log_path}`
+    **下游配置**: `{config_path}`
+
+chain_failed:
+  title: "【任务接力失败】{parent} — {step_label}"
+  body: |
+    **退出码**: {exit_code}
+    ```
+    {error_excerpt}
+    ```
+
+chain_manifest_missing:
+  title: "【任务接力】{parent} — {step_label}"
+  body: |
+    命令已执行，但未解析到 `TASK_MONITOR_CHAIN`，未启动下游监控。
+
+chain_monitor_failed:
+  title: "【任务接力失败】{parent} — {step_label}"
+  body: |
+    下游 monitor 启动失败: {error}
+
+chain_complete:
+  title: "【任务接力完成】{parent}"
+  body: |
+    已逐步执行: {step_names}

@@ -1,0 +1,82 @@
+% Shared DiDi presentation components.
+% Requires: tikz, tcolorbox, pgfplots, pgf-pie, fontawesome5.
+
+\pgfplotsset{
+  compat=1.18,
+  didi axis/.style={
+    axis line style={draw=LineGray},
+    tick style={draw=LineGray},
+    major grid style={draw=LineGray,line width=0.3pt},
+    grid=major,
+    label style={font=\tiny,text=TextGray},
+    tick label style={font=\tiny,text=TextGray},
+    legend style={draw=none,fill=none,font=\tiny,
+      at={(0.5,1.03)},anchor=south,legend columns=-1},
+    every axis plot/.append style={line width=1.15pt}
+  },
+  didi line/.style={
+    didi axis,
+    mark size=2.1pt
+  },
+  didi scatter/.style={
+    didi axis,
+    only marks,
+    mark size=2.2pt
+  }
+}
+\tikzset{didi pie slice/.style={draw=CoconutWhite,line width=0.45pt}}
+
+\newtcolorbox{didipanel}[1][]{%
+  enhanced,colback=PanelGray,colframe=LineGray,
+  boxrule=0.35pt,arc=3pt,
+  left=0.68em,right=0.68em,top=0.42em,bottom=0.36em,
+  before skip=0pt,after skip=0pt,#1
+}
+
+\newtcolorbox{didiaccentpanel}[1][]{%
+  enhanced,colback=DidiOrangeLight,colframe=DidiOrange!24,
+  boxrule=0.40pt,arc=3pt,
+  left=0.68em,right=0.68em,top=0.42em,bottom=0.36em,
+  before skip=0pt,after skip=0pt,#1
+}
+
+\newcommand{\DidiIconBadge}[2][DidiOrange]{%
+  \tikz[baseline=(didiicon.base)]{%
+    \node[circle,minimum size=0.54cm,inner sep=0pt,
+      fill=#1!11,draw=#1!24,text=#1,font=\scriptsize] (didiicon) {#2};%
+  }%
+}
+
+% Use inside a tikzpicture whose x unit maps 100 units to the desired track width.
+% Arguments: [color], label, numeric value, display value, y position, maximum.
+\newcommand{\DidiHBar}[6][DidiOrange]{%
+  \begingroup
+  \pgfmathsetmacro{\didiBarLength}{min(100,(#3)/(#6)*100)}%
+  \pgfmathsetmacro{\didiBarBottom}{#5-0.18}%
+  \pgfmathsetmacro{\didiBarTop}{#5+0.18}%
+  \node[anchor=east,font=\tiny,text=TextGray] at (-4,#5) {#2};%
+  \fill[MistGray,rounded corners=1.5pt] (0,\didiBarBottom) rectangle (100,\didiBarTop);%
+  \fill[#1,rounded corners=1.5pt] (0,\didiBarBottom) rectangle (\didiBarLength,\didiBarTop);%
+  \node[anchor=west,font=\tiny\bfseries,text=TextBlack] at (104,#5) {#4};%
+  \endgroup
+}
+
+% Arguments: [pgf-pie options], comma-separated value/label pairs summing to 100.
+\newcommand{\DidiPie}[2][]{%
+  {\scriptsize\begin{tikzpicture}[baseline=(current bounding box.center)]
+    \pie[sum=100,hide number,text=inside,radius=0.72,rotate=90,
+      style=didi pie slice,
+      color={DidiOrange,DidiOrange!64,DidiOrange!32},#1]{#2}
+  \end{tikzpicture}}%
+}
+
+% Arguments: [pgf-pie options], comma-separated values summing to 100, center label.
+\newcommand{\DidiDonut}[3][]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \pie[sum=100,hide number,hide label,radius=0.72,rotate=90,
+      style=didi pie slice,
+      color={DidiOrange,DidiOrange!64,DidiOrange!32},#1]{#2}
+    \fill[PanelGray] (0,0) circle (0.42);
+    \node[font=\tiny\bfseries,text=TextBlack,align=center] at (0,0) {#3};
+  \end{tikzpicture}%
+}

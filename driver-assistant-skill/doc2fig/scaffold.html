@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- doc2fig scaffold. Copy this file as the deck starting point, delete the sample slide, build one slide per figure. -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Figure Deck</title>
+<style>
+/* ════════ Design tokens · dual theme ════════
+   Slides and inline SVG must reference ONLY var(--*) (alpha via color-mix).
+   Light = default + screenshot theme. Dark = live-viewing theme, must also pass checks.
+   Type scale (use these sizes only, same role = same size in EVERY figure):
+   8.5-9 micro (dense chips only) / 9.5 label / 10 note / 10.5 small body / 11.5 body / 13 panel title / 19 stat serif / 21 slide title
+   SVG text: 8-9.5 ticks & micro / 10-11 labels / 13 emphasis / 19-21 hero */
+:root{
+  --bg:#ffffff;--bg2:#f6f6f4;
+  --ink:#1c2433;--ink2:#4b5568;--ink3:#8d96a8;
+  --line:#e0ddd4;--linelt:#efede7;--tick:#c4bda9;
+  --navy:#1f3a5c;--navylt:#edf1f6;
+  --teal:#2e6e63;--teallt:#ebf3f1;
+  --gold:#9a7424;--goldlt:#f6f0e0;
+  --plum:#5d5180;--plumlt:#efedf4;
+  --red:#a8332e;--redlt:#f7eceb;
+  --acc:#e8551d;--acclt:#fdeee4;--onacc:#ffffff;  /* text on accent fills */
+  --ok:#2e6e3a;
+  --bar:#1c2433;
+  --ghost:rgba(31,58,92,.055);
+  --grid-dot:rgba(31,58,92,.12);
+}
+[data-theme="dark"]{
+  --bg:#12151d;--bg2:#1a1e29;
+  --ink:#e7eaf2;--ink2:#aab2c4;--ink3:#6e7890;
+  --line:#2b3040;--linelt:#222736;--tick:#4a5266;
+  --navy:#86a8d8;--navylt:#1d2738;
+  --teal:#74b6a8;--teallt:#172823;
+  --gold:#d2a855;--goldlt:#2a2310;
+  --plum:#ab9ed6;--plumlt:#242033;
+  --red:#e08079;--redlt:#301b1a;
+  --acc:#ff7b40;--acclt:#33200f;--onacc:#12151d;
+  --ok:#74c084;
+  --bar:#0d1016;
+  --ghost:rgba(134,168,216,.07);
+  --grid-dot:rgba(134,168,216,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"PingFang SC",-apple-system,"Helvetica Neue",sans-serif;color:var(--ink);font-size:12px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.serif{font-family:Georgia,"Times New Roman",serif}   /* hero stats only */
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ════════ Tab bar (stays dark in both themes) ════════ */
+.tabbar{position:sticky;top:0;z-index:60;background:var(--bar);display:flex;align-items:stretch;padding:0 26px;overflow-x:auto}
+.tabbar .brand{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.18em;display:flex;align-items:center;gap:8px;padding-right:20px;margin-right:6px;border-right:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.tabbar .brand::before{content:'';width:7px;height:7px;background:var(--acc)}
+.tab{appearance:none;border:none;background:none;cursor:pointer;color:rgba(255,255,255,.55);font:inherit;font-size:11px;font-weight:600;padding:12px 12px 10px;border-bottom:2px solid transparent;white-space:nowrap;transition:.12s}
+.tab:hover{color:rgba(255,255,255,.85)}
+.tab.on{color:#fff;border-bottom-color:var(--acc)}
+.tab.theme{margin-left:auto;font-size:13px}
+
+/* ════════ Slide plate: 1460px wide, whole slide <=650px tall for one-screen capture ════════ */
+.slide{display:none;position:relative;width:1460px;margin:18px auto 28px;background:var(--bg);border:1px solid var(--line)}
+.slide.on{display:block}
+.tk{position:absolute;width:11px;height:11px;border:0 solid var(--tick);pointer-events:none}
+.tk.a{top:7px;left:7px;border-top-width:1.5px;border-left-width:1.5px}
+.tk.b{top:7px;right:7px;border-top-width:1.5px;border-right-width:1.5px}
+.tk.c{bottom:7px;left:7px;border-bottom-width:1.5px;border-left-width:1.5px}
+.tk.d{bottom:7px;right:7px;border-bottom-width:1.5px;border-right-width:1.5px}
+.hd{position:relative;padding:20px 40px 0;overflow:hidden}
+/* mask #000 is alpha-only (never rendered), exempt from the token rule */
+.hd::before{content:'';position:absolute;right:150px;top:12px;width:330px;height:78px;
+  background:radial-gradient(var(--grid-dot) 1px,transparent 1px) 0 0/9px 9px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.ghost{position:absolute;right:28px;top:-6px;font:italic 700 72px Georgia,serif;color:var(--ghost);letter-spacing:-.02em;user-select:none;text-transform:uppercase}
+.kick{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--ink3);position:relative}
+.kick .fig{font:italic 700 11.5px Georgia,serif;letter-spacing:.08em;color:var(--acc)}
+.ttl{font-size:21px;font-weight:800;letter-spacing:.01em;margin-top:7px;position:relative}
+.sub{font-size:11.5px;color:var(--ink2);margin-top:4px;position:relative;max-width:100ch}
+.rule{height:2px;background:var(--ink);margin:13px 40px 0;position:relative}
+.rule::after{content:'';position:absolute;right:0;top:-2.5px;width:46px;height:7px;background:var(--acc)}
+.bd{padding:16px 40px 18px}
+.ft{display:flex;justify-content:space-between;padding:9px 40px;border-top:1px solid var(--line);font-size:9.5px;color:var(--ink3);letter-spacing:.05em}
+
+/* ════════ Shared primitives ════════ */
+.lbl{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--ink3);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.lbl::before{content:'';width:5px;height:5px;background:var(--acc)}
+.panel{border:1px solid var(--line);background:var(--bg)}
+.note{font-size:10px;color:var(--ink3)}
+.vrd{font:italic 700 11px Georgia,serif;color:var(--ink2);text-align:center}  /* verdict callout */
+.kpi{border:1px solid var(--line);background:var(--bg);padding:8px 13px;display:flex;flex-direction:column;gap:2px}
+.kpi .kl{font-size:9.5px;color:var(--ink3)}
+.kpi .kv{font-size:19px;font-weight:700;font-family:Georgia,serif}
+.strip{margin-top:12px;border:1px solid var(--ink);background:var(--bg);display:flex;align-items:stretch}
+.strip .k{background:var(--ink);color:var(--bg);font-size:9.5px;font-weight:700;letter-spacing:.18em;padding:8px 14px;display:flex;align-items:center;flex-shrink:0}
+.strip .v{padding:7px 16px;font-size:11.5px;display:flex;align-items:center}
+.strip .v b{color:var(--acc)}
+.chev{display:flex;align-items:stretch}
+.chev .c{position:relative;color:var(--bg);font-size:11px;font-weight:700;padding:8px 20px 8px 24px;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);margin-right:-6px}
+.chev .c:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:18px}
+.chev .c small{display:block;font-weight:400;font-size:9.5px;opacity:.85;letter-spacing:.04em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.mt6{margin-top:6px}.mt10{margin-top:10px}.mt14{margin-top:14px}
+b{font-weight:700}
+
+/* swimlane */
+.lane{border:1px solid var(--line);display:grid;grid-template-columns:106px 1fr}
+.lane+.lane{margin-top:9px}
+.lane .ltag{color:var(--bg);padding:9px 11px;display:flex;flex-direction:column;justify-content:center}
+.lane .ltag b{font-size:11.5px}
+.lane .ltag span{font-size:8.5px;opacity:.85;margin-top:1px}
+.lane .lflow{display:flex;align-items:center;padding:8px 12px;gap:0}
+.lane .lnote{grid-column:2;padding:0 12px 7px;font-size:9.5px;color:var(--ink3)}
+.nd{flex:1;border:1px solid var(--line);padding:5px 9px;background:var(--bg);min-width:0}
+.nd b{font-size:10.5px;display:block;white-space:nowrap}
+.nd span{font-size:8.5px;color:var(--ink3);white-space:nowrap}
+.ar{width:20px;text-align:center;color:var(--ink3);flex-shrink:0;font-size:11px}
+
+/* phone chat mock */
+.ph{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.ph .bar{height:20px;font-size:9px;color:var(--ink3);display:flex;align-items:center;justify-content:center}
+.ph .chat{background:var(--bg);padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+.cb{max-width:90%;padding:7px 10px;font-size:10.5px;line-height:1.55;border-radius:11px}
+.cb.u{align-self:flex-end;background:var(--acc);color:var(--onacc);font-weight:600;border-bottom-right-radius:3px}
+.cb.b{align-self:flex-start;background:var(--bg2);border-bottom-left-radius:3px}
+.ac{border:1px solid var(--linelt);border-radius:9px;padding:6px 10px;background:var(--bg)}
+.ac b{font-size:10.5px}
+.ac .desc{font-size:9.5px;color:var(--ink2);margin-top:1px}
+.ac .btn{display:block;margin-top:5px;background:var(--acc);color:var(--onacc);text-align:center;border-radius:999px;padding:4px;font-size:9.5px;font-weight:700}
+.colhd{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border:1px solid var(--line);border-bottom:none}
+.colhd b{font-size:13px}
+.colhd .badge{font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:999px}
+.memticket{border:1px dashed var(--navy);background:var(--navylt);border-radius:9px;padding:6px 10px;font-size:10px}
+.memticket .mh{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--navy);margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.memticket .code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid color-mix(in srgb,var(--navy) 30%,var(--bg));padding:0 5px;border-radius:3px;font-size:9px}
+
+/* methodology sections */
+.sec{border:1px solid var(--line);background:var(--bg)}
+.sec .sh{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:6px 12px;font-size:11px;font-weight:700}
+.sec .sh .no{font-family:Georgia,serif;font-style:italic;color:var(--acc);font-size:13px}
+.sec .sb{padding:10px 12px}
+
+/* roadmap */
+.rmap{border:1px solid var(--ink)}
+.rmap .rhead{display:grid;grid-template-columns:96px repeat(4,1fr)}
+.rmap .rhead>div{background:var(--ink);color:var(--bg);padding:7px 12px;font-size:11px;font-weight:700;border-left:1px solid color-mix(in srgb,var(--bg) 16%,transparent)}
+.rmap .rhead>div:first-child{border-left:none;font-size:9px;letter-spacing:.14em;display:flex;align-items:center}
+.rmap .phase{display:grid;grid-template-columns:96px repeat(4,1fr);border-top:1px solid var(--line)}
+.rmap .phase>div{padding:4px 12px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.rmap .rrow{display:grid;grid-template-columns:96px repeat(4,1fr);border-top:1px solid var(--line);align-items:stretch}
+.rmap .rlab{padding:12px 10px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ink2);display:flex;align-items:center;gap:7px;border-right:1px solid var(--linelt)}
+.rmap .rlab i{width:8px;height:8px;flex-shrink:0}
+.rmap .cell{padding:9px 8px;border-left:1px solid var(--linelt);display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:74px}
+.bar8{position:relative;color:var(--bg);font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:3px;line-height:1.35}
+.bar8 small{display:block;font-weight:400;font-size:8.5px;opacity:.85}
+.bar8 .dia{position:absolute;right:-7px;top:50%;width:12px;height:12px;transform:translateY(-50%) rotate(45deg);border:2px solid var(--bg);box-shadow:0 0 0 1.5px currentColor;background:currentColor}
+.bar8.ol{background:var(--bg)!important;font-weight:600}
+
+/* heat cell (24h fingerprint / calendar / matrix). Set --p per cell as a PERCENTAGE: --p:0% .. --p:100% */
+.hc{border-radius:2px;background:color-mix(in srgb,var(--navy) var(--p,0%),var(--bg2))}
+</style>
+</head>
+<body>
+
+<nav class="tabbar">
+  <span class="brand">DECK TITLE</span>
+  <button class="tab on" onclick="go(0)">Sample</button>
+  <!-- one tab per figure; short plain-language names; NEVER numbered -->
+  <button class="tab theme" onclick="toggleTheme()" title="light/dark">◐</button>
+</nav>
+
+<!-- ═══ Copy this shell for every figure ═══ -->
+<section class="slide on">
+  <i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i>
+  <div class="hd"><span class="ghost">Theme</span><!-- ghost: thematic English WORD, never a numeral -->
+    <div class="kick"><span>BUSINESS POSITION · MODULE</span><span class="fig">Product name</span></div>
+    <div class="ttl">One-line claim (verb-first or verdict-style)</div>
+    <div class="sub">How to read this figure: what it proves, what left/right panels are</div>
+  </div>
+  <div class="rule"></div>
+  <div class="bd">
+    <!-- figure body: pick ONE archetype from archetypes.md; total height <=520px -->
+    <div class="strip"><div class="k">VERDICT</div><div class="v">One-line business conclusion with a <b>key number</b></div></div>
+  </div>
+  <div class="ft"><span>Metric definitions / sample notes</span><span>Source document name</span></div>
+</section>
+
+<script>
+function go(i){
+  document.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.querySelectorAll('.tab:not(.theme)').forEach((t,j)=>t.classList.toggle('on',j===i));
+  window.scrollTo({top:0});
+}
+function toggleTheme(){
+  const r=document.documentElement;
+  r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+}
+document.addEventListener('keydown',e=>{
+  const n=document.querySelectorAll('.slide').length;
+  const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));
+  if(e.key==='ArrowRight'&&cur<n-1)go(cur+1);
+  if(e.key==='ArrowLeft'&&cur>0)go(cur-1);
+});
+const h=parseInt(location.hash.slice(1));if(h>=1)go(h-1);
+</script>
+</body>
+</html>

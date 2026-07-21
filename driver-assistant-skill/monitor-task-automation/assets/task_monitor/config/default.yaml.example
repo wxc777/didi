@@ -1,0 +1,11 @@
+llm:
+  api_url: ""
+  api_key: ""
+  model: ""
+  temperature: 0.2
+  max_tokens: 2500
+  timeout: 60
+webhook:
+  url: ""
+defaults:
+  poll_interval_seconds: 900

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoprompt"
+version = "2.0.0"
+description = "基于 badcase 归因的 system prompt 自动优化"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "openai>=1.0.0",
+    "httpx>=0.24.0",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+autoprompt = "autoprompt.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["autoprompt*"]

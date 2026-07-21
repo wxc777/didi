@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "name": "autoprompt (v3)",
+      "path": "autoprompt"
+    }
+  ],
+  "settings": {
+    "git.openRepositoryInParentFolders": "always",
+    "git.repositoryScanMaxDepth": 3,
+    "git.autoRepositoryDetection": true,
+    "git.scanRepositories": [
+      "/home/luban/driver-assistant-skill"
+    ]
+  }
+}

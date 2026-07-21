@@ -1,0 +1,4 @@
+interface:
+  display_name: "Merge Master"
+  short_description: "Merge latest master safely"
+  default_prompt: "Use $merge-master to save current branch changes first, then merge the latest master and stop before the merge commit."

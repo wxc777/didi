@@ -1,0 +1,636 @@
+\documentclass[aspectratio=169,10pt,fontset=none]{ctexbeamer}
+
+% ---------- Local typography ----------
+\setCJKmainfont[
+  Path={assets/fonts/},
+  UprightFont={HYQiHei-55S.otf},
+  BoldFont={HYQiHei-75W.otf}
+]{HYQiHei-55S.otf}
+\setCJKsansfont[
+  Path={assets/fonts/},
+  UprightFont={HYQiHei-55S.otf},
+  BoldFont={HYQiHei-75W.otf}
+]{HYQiHei-55S.otf}
+\setCJKmonofont[
+  Path={assets/fonts/},
+  UprightFont={HYQiHei-55S.otf},
+  BoldFont={HYQiHei-75W.otf}
+]{HYQiHei-55S.otf}
+\setmainfont[
+  Path={assets/fonts/},
+  UprightFont={Aspira-Regular.otf},
+  BoldFont={Aspira-Medium.otf},
+  ItalicFont={Aspira-Regular.otf}
+]{Aspira-Regular.otf}
+\setsansfont[
+  Path={assets/fonts/},
+  UprightFont={Aspira-Regular.otf},
+  BoldFont={Aspira-Medium.otf},
+  ItalicFont={Aspira-Regular.otf}
+]{Aspira-Regular.otf}
+\newCJKfontfamily\titlecnfont[
+  Path={assets/fonts/},
+  UprightFont={HYQiHei-75W.otf},
+  BoldFont={HYQiHei-75W.otf}
+]{HYQiHei-75W.otf}
+\newfontfamily\aspirafont[
+  Path={assets/fonts/},
+  UprightFont={Aspira-Regular.otf},
+  BoldFont={Aspira-Medium.otf}
+]{Aspira-Regular.otf}
+
+% ---------- Packages ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\usepackage{pgf-pie}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{ragged2e}
+\usepackage[most]{tcolorbox}
+
+% ---------- Brand tokens ----------
+\definecolor{DidiOrange}{HTML}{FF6A00}
+\definecolor{DidiOrangeLight}{HTML}{FFF2E8}
+\definecolor{TextBlack}{HTML}{222222}
+\definecolor{TextGray}{HTML}{666666}
+\definecolor{LineGray}{HTML}{E5E5E5}
+\definecolor{PanelGray}{HTML}{F7F7F7}
+\definecolor{MistGray}{HTML}{EBEBEB}
+\definecolor{CompareBlue}{HTML}{3B82F6}
+\definecolor{CoconutWhite}{HTML}{FFFFFF}
+\input{assets/components/didi-components.tex}
+
+% ---------- Deck metadata: edit these first ----------
+\newcommand{\decktitle}{项目名称：用一句话说清核心价值}
+\newcommand{\decksubtitle}{技术分享 / 项目复盘 / 转正答辩}
+\newcommand{\deckauthor}{姓名：XXX \quad 团队：XXX}
+\newcommand{\deckdate}{日期：2026 年 X 月 X 日}
+\newcommand{\deckfooter}{项目名称：用一句话说清核心价值}
+\newcommand{\deckenlabel}{DiDi Technical Sharing}
+
+% ---------- Optional front matter ----------
+% Switch either command to \showcoverfalse / \showagendafalse for shorter decks.
+\newif\ifshowcover
+\showcovertrue
+\newif\ifshowagenda
+\showagendatrue
+
+\title{\decktitle}
+\subtitle{\decksubtitle}
+\author{姓名：XXX，团队：XXX}
+\date{\deckdate}
+
+% ---------- Beamer chrome ----------
+\usetheme{default}
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{normal text}{fg=TextBlack,bg=CoconutWhite}
+\setbeamercolor{frametitle}{fg=TextBlack,bg=CoconutWhite}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamercolor{footline}{fg=TextGray,bg=CoconutWhite}
+\setbeamercolor{footline page}{fg=CoconutWhite,bg=DidiOrange}
+\setbeamertemplate{itemize item}{\color{DidiOrange}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{TextBlack}\scriptsize$\bullet$}
+\arrayrulecolor{LineGray}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.12cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.85ex,dp=0.75ex,leftskip=1.25em,rightskip=1.25em]{frametitle}%
+    {\titlecnfont\insertframetitle}
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \hbox{%
+    {\color{DidiOrange}\rule{0.24\paperwidth}{1.6pt}}%
+    {\color{LineGray}\rule{0.76\paperwidth}{1.6pt}}%
+  }%
+  \vspace{0.12cm}
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \vbox{%
+    \hbox{{\color{LineGray}\rule{\paperwidth}{0.45pt}}}%
+    \hbox{%
+      \begin{beamercolorbox}[wd=.13\paperwidth,ht=2.85ex,dp=1.05ex,leftskip=1.15em]{footline}%
+        \raisebox{-0.26ex}{\includegraphics[height=2.05ex]{assets/logos/didi-logo-fullcolor-rgb-cropped.png}}
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.69\paperwidth,ht=2.85ex,dp=1.05ex,leftskip=0.2em]{footline}%
+        \deckfooter
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.85ex,dp=1.05ex,rightskip=1.4em plus 1fil]{footline page}%
+        \hfill\insertframenumber/\inserttotalframenumber
+      \end{beamercolorbox}%
+    }%
+  }%
+}
+
+% ---------- Reusable layout primitives ----------
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+
+\newcommand{\orange}[1]{\textbf{\textcolor{DidiOrange}{#1}}}
+\newcommand{\smalltag}[1]{%
+  \colorbox{DidiOrangeLight}{\strut\hspace{0.42em}\textcolor{DidiOrange}{\scriptsize\bfseries #1}\hspace{0.42em}}%
+}
+
+\newcommand{\metriccard}[3]{%
+  \begin{tcolorbox}[
+    enhanced,
+    width=0.98\linewidth,
+    colback=PanelGray,
+    colframe=LineGray,
+    boxrule=0.35pt,
+    arc=3pt,
+    left=0.55em,right=0.55em,top=0.38em,bottom=0.34em
+  ]
+    {\large\bfseries\aspirafont\textcolor{DidiOrange}{#1}}\par
+    {\small\bfseries\textcolor{TextBlack}{#2}}\par
+    {\scriptsize\textcolor{TextGray}{#3}}
+  \end{tcolorbox}%
+}
+
+\newtcolorbox{takeawaybox}[1][核心结论]{%
+  enhanced,
+  colback=DidiOrangeLight,
+  colframe=DidiOrange!16,
+  boxrule=0.35pt,
+  arc=3pt,
+  left=0.78em,right=0.78em,top=0.30em,bottom=0.30em,
+  before skip=0pt,after skip=0pt,
+  fontupper=\footnotesize,
+  before upper={\textbf{\textcolor{DidiOrange}{#1：}}\ignorespaces}
+}
+
+\newcommand{\takeaway}[2][核心结论]{%
+  \begin{takeawaybox}[#1]#2\end{takeawaybox}%
+}
+
+\newcommand{\neutralcard}[3][]{%
+  \begin{tcolorbox}[
+    enhanced,colback=PanelGray,colframe=LineGray,boxrule=0.35pt,arc=3pt,
+    left=0.72em,right=0.72em,top=0.50em,bottom=0.48em,
+    before skip=0pt,after skip=0pt,before upper=\RaggedRight,
+    #1
+  ]
+    {\small\bfseries #2}\par\vspace{0.04cm}
+    {\scriptsize\textcolor{TextGray}{#3}}
+  \end{tcolorbox}%
+}
+
+\newcommand{\accentcard}[3][]{%
+  \begin{tcolorbox}[
+    enhanced,colback=DidiOrangeLight,colframe=DidiOrange!28,boxrule=0.45pt,arc=3pt,
+    left=0.72em,right=0.72em,top=0.50em,bottom=0.48em,
+    before skip=0pt,after skip=0pt,before upper=\RaggedRight,
+    #1
+  ]
+    {\small\bfseries\textcolor{DidiOrange}{#2}}\par\vspace{0.04cm}
+    {\scriptsize\textcolor{TextBlack}{#3}}
+  \end{tcolorbox}%
+}
+
+\tikzset{
+  flowbox/.style={
+    draw=LineGray,rounded corners=3pt,fill=PanelGray,
+    minimum width=2.30cm,minimum height=0.72cm,align=center,font=\scriptsize
+  },
+  startbox/.style={flowbox,draw=TextBlack!35,fill=MistGray!60},
+  actionbox/.style={flowbox,draw=DidiOrange!75,fill=DidiOrangeLight},
+  basearrow/.style={-Latex,thick,draw=TextBlack},
+  hotarrow/.style={-Latex,thick,draw=DidiOrange}
+}
+
+\begin{document}
+
+% Optional cover / title page
+\ifshowcover
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[CoconutWhite] (current page.south west) rectangle (current page.north east);
+    \fill[DidiOrange] (current page.south west) rectangle ([xshift=0.46cm]current page.north west);
+    % 给副标题保留完整的底部内边距，避免文字被色带下边界横切。
+    \fill[DidiOrangeLight] ([xshift=0.46cm,yshift=-1.18cm]current page.north west) rectangle ([yshift=-4.14cm]current page.north east);
+    \fill[PanelGray] (current page.south west) rectangle ([yshift=1.54cm]current page.south east);
+    \fill[DidiOrange] (current page.south west) rectangle ([xshift=0.46cm,yshift=1.54cm]current page.south west);
+    \node[anchor=north west] at ([xshift=0.72cm,yshift=-0.48cm]current page.north west)
+      {\includegraphics[height=0.46cm]{assets/logos/didi-logo-fullcolor-rgb-cropped.png}};
+    \node[anchor=south east] at ([xshift=-0.72cm,yshift=0.44cm]current page.south east)
+      {\aspirafont\scriptsize\color{TextGray}\deckenlabel};
+    \node[anchor=south west,inner sep=0pt] at ([xshift=0.85cm,yshift=0.82cm]current page.south west)
+      {{\small\color{TextBlack}\deckauthor}};
+    \node[anchor=south west,inner sep=0pt] at ([xshift=0.85cm,yshift=0.34cm]current page.south west)
+      {{\small\color{TextGray}\deckdate}};
+  \end{tikzpicture}
+  \vspace{1.42cm}
+  \hspace{0.85cm}
+  \begin{minipage}{0.82\linewidth}
+    {\titlecnfont\fontsize{22}{27}\selectfont\color{TextBlack}\decktitle\par}
+    \vspace{0.24cm}
+    {\color{DidiOrange}\rule{2.8cm}{2.2pt}}\par
+    \vspace{0.28cm}
+    {\titlecnfont\large\color{DidiOrange}\decksubtitle\par}
+    \vspace{0.48cm}
+    {\small\textcolor{TextGray}{关键词一 / 关键词二 / 关键词三 / 关键词四}}
+  \end{minipage}
+\end{frame}
+\fi
+
+% Optional agenda page
+\ifshowagenda
+\begin{frame}[t]{汇报导航：让观众先建立整份演示的阅读地图}
+  \vspace{0.18cm}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[LineGray,line width=1.1pt] (1.8,2.28) -- (12.35,2.28);
+    \foreach \x in {1.8,5.30,8.82,12.35} {
+      \fill[CoconutWhite] (\x,2.28) circle (0.12);
+      \draw[DidiOrange,line width=1.2pt] (\x,2.28) circle (0.12);
+    }
+    \node[draw=LineGray,fill=PanelGray,rounded corners=4pt,
+      minimum width=3.05cm,minimum height=3.02cm,align=center] at (1.8,2.28) {
+      \DidiIconBadge{\faBullseye}\\[0.16cm]
+      {\aspirafont\bfseries\textcolor{DidiOrange}{01}}\\[-0.02cm]
+      {\small\bfseries 业务定位}\\[0.06cm]
+      {\tiny\textcolor{TextGray}{约束、受众与价值主张}}
+    };
+    \node[draw=LineGray,fill=PanelGray,rounded corners=4pt,
+      minimum width=3.05cm,minimum height=3.02cm,align=center] at (5.30,2.28) {
+      \DidiIconBadge{\faProjectDiagram}\\[0.16cm]
+      {\aspirafont\bfseries\textcolor{DidiOrange}{02}}\\[-0.02cm]
+      {\small\bfseries 方案与系统}\\[0.06cm]
+      {\tiny\textcolor{TextGray}{机制、链路与工程边界}}
+    };
+    \node[draw=DidiOrange!35,fill=DidiOrangeLight,rounded corners=4pt,
+      minimum width=3.05cm,minimum height=3.02cm,align=center] at (8.82,2.28) {
+      \DidiIconBadge{\faChartLine}\\[0.16cm]
+      {\aspirafont\bfseries\textcolor{DidiOrange}{03}}\\[-0.02cm]
+      {\small\bfseries 证据与结果}\\[0.06cm]
+      {\tiny\textcolor{TextGray}{评测、图表与业务解读}}
+    };
+    \node[draw=LineGray,fill=PanelGray,rounded corners=4pt,
+      minimum width=3.05cm,minimum height=3.02cm,align=center] at (12.35,2.28) {
+      \DidiIconBadge{\faComments}\\[0.16cm]
+      {\aspirafont\bfseries\textcolor{DidiOrange}{04}}\\[-0.02cm]
+      {\small\bfseries 边界与交流}\\[0.06cm]
+      {\tiny\textcolor{TextGray}{风险、决策与反馈}}
+    };
+  \end{tikzpicture}
+
+  \vfill
+  \takeaway[目录规则]{保持 3--5 个章节，每一项同时说明“讲什么”和“为什么值得听”。}
+\end{frame}
+\fi
+
+\section{业务定位}
+
+% Business-value poster
+\begin{frame}[t]{业务价值：把局部技术改造转化为可复用的系统能力}
+  \vspace{-0.03cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.56\linewidth}
+      \begin{didiaccentpanel}[height=4.00cm,valign=center,
+        left=1.05em,right=1.05em,top=0.55em,bottom=0.50em]
+        \smalltag{BUSINESS VALUE}\par
+        \vspace{0.16cm}
+        {\titlecnfont\fontsize{18}{22}\selectfont\color{TextBlack}
+          把\textcolor{DidiOrange}{【一次性能力】}沉淀为\textcolor{DidiOrange}{【可复用业务资产】}\par}
+        \vspace{0.18cm}
+        {\scriptsize\textcolor{TextGray}{用一至两句说明：谁因此获得什么稳定能力，以及该能力如何影响体验、效率或经营判断。}}\par
+        \vspace{0.12cm}
+        \smalltag{用户价值}\hspace{0.12cm}
+        \smalltag{工程复用}\hspace{0.12cm}
+        \smalltag{可运营}
+      \end{didiaccentpanel}
+    \end{column}
+    \begin{column}{0.41\linewidth}
+      \begin{didipanel}[height=4.00cm,valign=center]
+        \centering
+        {\scriptsize\bfseries 从输入到持续复用的业务飞轮}\par
+        \vspace{0.04cm}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+          \tikzset{flynode/.style={draw=LineGray,fill=CoconutWhite,
+            rounded corners=3pt,minimum width=1.52cm,minimum height=0.72cm,
+            align=center,font=\tiny}}
+          \node[flynode] (input) at (0,1.16) {\textcolor{DidiOrange}{\faComments}\\业务输入};
+          \node[flynode] (process) at (1.62,0) {\textcolor{DidiOrange}{\faProjectDiagram}\\核心机制};
+          \node[flynode] (reuse) at (0,-1.16) {\textcolor{DidiOrange}{\faRoute}\\下游复用};
+          \node[flynode] (asset) at (-1.62,0) {\textcolor{DidiOrange}{\faDatabase}\\资产沉淀};
+          \node[circle,minimum size=1.02cm,fill=DidiOrange,text=CoconutWhite,
+            font=\scriptsize\bfseries,align=center] at (0,0) {核心\\价值};
+          \draw[hotarrow] (input.east) to[bend left=16] (process.north);
+          \draw[hotarrow] (process.south) to[bend left=16] (reuse.east);
+          \draw[hotarrow] (reuse.west) to[bend left=16] (asset.south);
+          \draw[hotarrow] (asset.north) to[bend left=16] (input.west);
+        \end{tikzpicture}
+      \end{didipanel}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.22cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.32\linewidth}
+      \begin{didipanel}[height=1.42cm,valign=center]
+        \DidiIconBadge{\faUsers}\hspace{0.12cm}
+        {\aspirafont\large\bfseries\textcolor{DidiOrange}{XX 万}}\par
+        \vspace{0.04cm}{\scriptsize\bfseries 覆盖规模 / 使用范围}
+      \end{didipanel}
+    \end{column}
+    \begin{column}{0.34\linewidth}
+      \begin{didipanel}[height=1.42cm,valign=center]
+        \DidiIconBadge{\faChartLine}\hspace{0.12cm}
+        {\aspirafont\large\bfseries\textcolor{DidiOrange}{+XXpp}}\par
+        \vspace{0.04cm}{\scriptsize\bfseries 核心质量或转化指标}
+      \end{didipanel}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \begin{didiaccentpanel}[height=1.42cm,valign=center]
+        \DidiIconBadge{\faClock}\hspace{0.12cm}
+        {\aspirafont\large\bfseries\textcolor{DidiOrange}{-XX\%}}\par
+        \vspace{0.04cm}{\scriptsize\bfseries 成本或耗时变化}
+      \end{didiaccentpanel}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{方案与系统}
+
+% 3. Context and chain
+\begin{frame}[t]{业务链路：先说明工作处在哪一层、影响谁}
+  \vspace{1.00cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.60cm]
+    \node[startbox] (a) {业务输入};
+    \node[flowbox,right=of a] (b) {数据处理};
+    \node[flowbox,right=of b] (c) {模型 / 策略};
+    \node[actionbox,right=of c] (d) {结构化状态};
+    \node[actionbox,right=of d] (e) {下游调用};
+    \draw[basearrow] (a) -- (b);
+    \draw[basearrow] (b) -- (c);
+    \draw[hotarrow] (c) -- (d);
+    \draw[hotarrow] (d) -- (e);
+  \end{tikzpicture}
+
+  \vspace{0.14cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\linewidth}
+      \neutralcard{原始约束}{描述输入噪声、历史系统限制、成本或延迟瓶颈。}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \accentcard{我的改造边界}{明确本次直接负责的模块、接口和关键设计选择。}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \neutralcard{价值落点}{说明改造如何影响用户体验、业务效率或工程可维护性。}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.58cm}
+  \takeaway[链路定位]{观众需要同时看见上游输入、你的责任边界和下游价值，才能理解局部优化为何重要。}
+  \vfill
+\end{frame}
+
+% 4. Problem and intervention
+\begin{frame}[t]{关键改造：从高成本的全量处理转向可控的局部更新}
+  \vspace{0.12cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.44\linewidth}
+      \neutralcard{改造前：全量路径}{全量输入 $\rightarrow$ 黑盒处理 $\rightarrow$ 全量输出。说明延迟、成本、误处理或维护问题。}
+      \vspace{0.18cm}
+      \begin{itemize}
+        \item 无关上下文放大输入规模
+        \item 全量重写扩大错误影响面
+        \item 结果难定位、难回滚、难评测
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.08\linewidth}
+      \centering\vspace{1.10cm}{\Large\textcolor{DidiOrange}{$\rightarrow$}}
+    \end{column}
+    \begin{column}{0.44\linewidth}
+      \accentcard{改造后：召回 + 局部更新}{先收窄候选，再输出最小操作集合；保留未命中部分的稳定状态。}
+      \vspace{0.18cm}
+      \begin{itemize}
+        \item 限制输入与输出规模
+        \item 将错误约束在局部候选内
+        \item 为观测、回滚和增量评测留接口
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \takeaway[设计选择]{高质量方案页不仅展示“做了什么”，还要讲清为什么该选择比原路径更可控。}
+\end{frame}
+
+% 5. Method
+\begin{frame}[t]{方法设计：把复杂工作拆成可复用、可评测的四步}
+  \vspace{0.48cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.65cm]
+    \node[startbox] (a) {1. 定义边界};
+    \node[flowbox,right=of a] (b) {2. 构建输入};
+    \node[flowbox,right=of b] (c) {3. 执行改造};
+    \node[actionbox,right=of c] (d) {4. 评测闭环};
+    \draw[basearrow] (a) -- (b);
+    \draw[basearrow] (b) -- (c);
+    \draw[hotarrow] (c) -- (d);
+  \end{tikzpicture}
+
+  \vspace{0.03cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.23\linewidth}
+      \neutralcard[height=2.20cm,valign=top]{边界}{写清范围、标签、Schema、成功标准与不处理项。}
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \neutralcard[height=2.20cm,valign=top]{输入}{覆盖真实分布、复杂表达和高难负例。}
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \accentcard[height=2.20cm,valign=top]{改造}{用最小必要机制解决主要瓶颈，保留可解释接口。}
+    \end{column}
+    \begin{column}{0.23\linewidth}
+      \neutralcard[height=2.20cm,valign=top]{评测}{同时看质量、延迟、成本、稳定性与失败案例。}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.50cm}
+  \smalltag{有限域}\hspace{0.25cm}
+  \smalltag{固定 Schema}\hspace{0.25cm}
+  \smalltag{高难负例}\hspace{0.25cm}
+  \smalltag{端到端指标}
+
+  \vfill
+  \takeaway[方法论]{把一次性调优沉淀为边界、数据、机制和评测四类资产，才能形成可复制的工程能力。}
+\end{frame}
+
+% 6. Architecture
+\begin{frame}[t]{工程落地：显式拆开数据流、决策流和状态更新}
+  \vspace{0.08cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.58\linewidth}
+      \centering
+      \begin{tikzpicture}[node distance=0.42cm and 0.65cm]
+        \node[startbox] (a) {请求 / 新数据};
+        \node[flowbox,below=of a] (b) {解析与校验};
+        \node[flowbox,below left=of b] (c) {候选召回};
+        \node[flowbox,below right=of b] (d) {规则 / 模型};
+        \node[actionbox,below=0.68cm of b] (e) {操作式输出};
+        \node[actionbox,below=of e] (f) {状态存储 / 下游消费};
+        \draw[basearrow] (a) -- (b);
+        \draw[basearrow] (b) -- (c);
+        \draw[basearrow] (b) -- (d);
+        \draw[hotarrow] (c) -- (e);
+        \draw[hotarrow] (d) -- (e);
+        \draw[hotarrow] (e) -- (f);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      \begin{tcolorbox}[
+        enhanced,colback=PanelGray,colframe=LineGray,boxrule=0.35pt,arc=3pt,
+        left=0.75em,right=0.75em,top=0.46em,bottom=0.42em,
+        before upper=\RaggedRight
+      ]
+        {\small\bfseries 可观测}\quad
+        {\scriptsize\textcolor{TextGray}{记录候选规模、失败原因和端到端耗时。}}\par
+        \vspace{0.16cm}
+        {\small\bfseries\textcolor{DidiOrange}{可回滚}}\quad
+        {\scriptsize 输出新增、修改、删除等最小操作，避免全量重写。}\par
+        \vspace{0.16cm}
+        {\small\bfseries 可评测}\quad
+        {\scriptsize\textcolor{TextGray}{离线评测对齐线上接口，按场景追踪质量与成本。}}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \takeaway[工程价值]{可用性来自清晰边界和显式接口，而不只是更强的单点模型效果。}
+\end{frame}
+
+\section{证据与结果}
+
+% 7. Results
+\begin{frame}[t]{量化结果：同时报告质量、效率与剩余风险}
+  \vspace{-0.16cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.32\linewidth}
+      \metriccard{XX\%}{质量指标}{注明样本量与评测版本}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \metriccard{XXs}{平均耗时}{注明硬件与统计口径}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \metriccard{XX\%}{异常率}{给出主要失败类型}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.18cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.58\linewidth}
+      \begin{didipanel}[height=2.55cm,valign=top]
+        {\scriptsize\bfseries 方案对比}\hfill{\tiny\textcolor{TextGray}{质量 / 耗时}}\par
+        \vspace{0.05cm}
+        {\footnotesize
+        \renewcommand{\arraystretch}{1.20}
+        \begin{tabularx}{\linewidth}{Y Y Y}
+          \toprule
+          \textbf{方案} & \textbf{质量} & \textbf{耗时} \\
+          \midrule
+          基线方案 & XX\% & XXs \\
+          中间方案 & XX\% & XXs \\
+          \rowcolor{DidiOrangeLight} 推荐方案 & \textbf{XX\%} & \textbf{XXs} \\
+          \bottomrule
+        \end{tabularx}}
+        \vspace{0.10cm}
+        {\tiny\textcolor{TextGray}{数据版本、样本数、硬件与统计方式待补充。}}
+      \end{didipanel}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      \begin{didipanel}[height=2.55cm,valign=top]
+        {\scriptsize\bfseries 主指标对比}\hfill{\tiny\textcolor{TextGray}{示意高度}}\par
+        \vspace{0.08cm}
+        \centering
+        \begin{tikzpicture}[x=0.024cm,y=0.50cm]
+          \DidiHBar[TextGray!45]{基线}{58}{XX}{2}{100}
+          \DidiHBar[CompareBlue!75]{中间}{76}{XX}{1}{100}
+          \DidiHBar{推荐}{88}{XX}{0}{100}
+        \end{tikzpicture}\par
+        \vspace{0.05cm}
+        {\tiny\textcolor{TextGray}{示意高度不是项目数据，交付前必须替换。}}
+      \end{didipanel}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \takeaway[读法]{推荐方案是否成立取决于真实数据；不要用占位值生成结论，更不要省略评测条件。}
+\end{frame}
+
+\section{边界与交流}
+
+% 8. Next steps and risks
+\begin{frame}[t]{下一步：优先关闭影响上线判断的三个不确定性}
+  \vspace{0.05cm}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{L{2.15cm}Y Y L{1.70cm}}
+    \toprule
+    \textbf{不确定性} & \textbf{当前风险} & \textbf{下一步动作} & \textbf{成功标准} \\
+    \midrule
+    真实分布鲁棒性 & 离线样本可能低估长尾表达 & 补充分层样本与高冲突 case & 指标稳定且无明显切片退化 \\
+    \specialrule{0.28pt}{0.09cm}{0.09cm}
+    线上成本与延迟 & 单次结果不能代表峰值表现 & 压测并拆分召回、推理、写入耗时 & P95 达到业务门槛 \\
+    \specialrule{0.28pt}{0.09cm}{0.09cm}
+    失败恢复能力 & 错误更新可能污染长期状态 & 增加操作日志、校验和回滚策略 & 可定位、可阻断、可恢复 \\
+    \bottomrule
+  \end{tabularx}}
+
+  \vspace{0.38cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\linewidth}
+      \neutralcard{Now}{补齐关键证据与评测切片，明确是否满足上线门槛。}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \accentcard{Next}{小流量验证端到端收益，建立质量与成本看板。}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \neutralcard{Later}{扩展场景前先沉淀接口、数据和回滚能力。}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \takeaway[行动建议]{路线图要以可验证的决策门槛结束，而不是以“继续优化”结束。}
+\end{frame}
+
+% 9. Q&A
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[CoconutWhite] (current page.south west) rectangle (current page.north east);
+    \fill[DidiOrange] (current page.south west) rectangle ([xshift=0.46cm]current page.north west);
+    \fill[DidiOrangeLight] ([xshift=0.46cm,yshift=-1.44cm]current page.north west) rectangle ([yshift=-4.92cm]current page.north east);
+    \fill[PanelGray] (current page.south west) rectangle ([yshift=0.86cm]current page.south east);
+    \node[anchor=north west] at ([xshift=0.72cm,yshift=-0.48cm]current page.north west)
+      {\includegraphics[height=0.46cm]{assets/logos/didi-logo-fullcolor-rgb-cropped.png}};
+    \node[anchor=south east] at ([xshift=-0.72cm,yshift=0.36cm]current page.south east)
+      {\aspirafont\scriptsize\color{TextGray}\deckenlabel};
+    % 结束页全部使用绝对坐标，确保文字与背景色带始终保持稳定关系。
+    \node[anchor=center,inner sep=0pt]
+      at ([xshift=0.23cm,yshift=-3.18cm]current page.north)
+      {{\titlecnfont\fontsize{28}{34}\selectfont\color{TextBlack}感谢聆听}};
+    \node[anchor=center,inner sep=0pt]
+      at ([xshift=0.23cm,yshift=-5.34cm]current page.north)
+      {{\color{DidiOrange}\rule{3.6cm}{2.2pt}}};
+    \node[anchor=center,inner sep=0pt]
+      at ([xshift=0.23cm,yshift=-6.10cm]current page.north)
+      {{\titlecnfont\Large\color{DidiOrange}欢迎交流与指正}};
+    \node[anchor=center,inner sep=0pt]
+      at ([xshift=0.23cm,yshift=-6.72cm]current page.north)
+      {{\large\aspirafont Q\&A}};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}
